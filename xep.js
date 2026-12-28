@@ -2,7 +2,7 @@
 (()=>{const TEN={tp:'tác phẩm',sach:'sách',gap:'tờ gấp',bl:'backled',v360:'tour 360',ca:'bài hát',phan:'phần'},root=document.documentElement,DAO=[];
 const host={tp:'#gal',sach:'#ts .sb',gap:'#ts .sf',bl:'#bl .sc',v360:'#v360 .sc',ca:'#ca .cg',phan:'#xl'};for(const g in host){const e=$(host[g]);if(e)e.dataset.g=g}
 // các phần của trang
-const PH=[['toi','Giới thiệu'],['ten','Tên các dự án'],['tp','Tác phẩm'],['ts','Tủ sách'],['bl','Backled chuyển động'],['v360','Dự án 360 độ'],['ai','Văn phòng AI và ứng dụng'],['vd','Video AI'],['gm','Game'],['ca','Bài hát'],['nh','The Last Rain Room'],['dg','Hành trình'],['kn','Kỹ năng'],['st','Sở thích'],['cv','CV']],E=i=>document.getElementById(i);
+const PH=[['toi','Giới thiệu'],['ten','Tên các dự án'],['tp','Tác phẩm'],['ts','Tủ sách'],['bl','Backled chuyển động'],['v360','Dự án 360 độ'],['ai','Văn phòng AI và ứng dụng'],['gm','Game'],['ca','Bài hát'],['nh','The Last Rain Room'],['dg','Hành trình'],['kn','Kỹ năng'],['st','Sở thích'],['cv','CV']],E=i=>document.getElementById(i);
 function phan(){const L=xep('phan',PH,p=>p[0]),m=$('main'),want=L.flatMap(p=>p[0]=='ai'?['ai','app']:[p[0]]),now=[...m.children].map(s=>s.id).filter(i=>want.includes(i));if(want.join()!=now.join()){const y=root.classList.contains('edit')?scrollY:0;want.forEach(i=>m.insertBefore(E(i),lh));if(y)scrollTo({top:y,behavior:'instant'});const nav=$('nav>div');want.forEach(i=>{const a=nav.querySelector(`a[href="#${i}"]`);if(a)nav.insertBefore(a,nav.querySelector('a[href="#lh"]'))})}
 xl.replaceChildren(...L.map(([i,t])=>{const l=document.createElement('li');l.dataset.k=i;l.textContent=t;return l}))}
 // tay nắm

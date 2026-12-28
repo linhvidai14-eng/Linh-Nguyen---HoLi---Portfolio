@@ -1,7 +1,0 @@
-// CV lật trang như sách; thư viện không tải được thì giữ dãy trang cũ
-(()=>{if(!window.St)return;let bf=null,bw=0,rz=0;const go=(sp=0)=>{bk.textContent='';bk.hidden=false;bw=bk.clientWidth;cvp.hidden=true;cvp.style.display='none';const el=document.createElement('div');bk.append(el);const pg=CV.map((k,i)=>{const d=document.createElement('div');d.className='pg';if(i==0||i==14)d.dataset.density='hard';d.innerHTML=`<img alt="Trang ${i+1} của CV" src="img/${k}.webp" draggable="false">`;return d});
-const pw=Math.floor(bw>=620?bw/2:bw);bf=new St.PageFlip(el,{width:pw,height:Math.round(pw*1.4146),size:'fixed',startPage:sp,showCover:true,usePortrait:true,mobileScrollSupport:true,flippingTime:RM?1:900,maxShadowOpacity:.45});bf.loadFromHTML(pg);
-const sh=()=>{const n=bf.getCurrentPageIndex();bn.textContent=bf.getOrientation()=='landscape'&&n>0&&n<14?`Trang ${n+1} và ${n+2} trên 15`:`Trang ${n+1} trên 15`};bf.on('flip',sh);bf.on('changeOrientation',sh);sh();
-c1.onclick=()=>RM?bf.turnToPrevPage():bf.flipPrev();c2.onclick=()=>RM?bf.turnToNextPage():bf.flipNext();c0.onclick=()=>box(CV[bf.getCurrentPageIndex()],CV)};
-addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!bf||Math.abs(bk.clientWidth-bw)<8)return;const n=bf.getCurrentPageIndex();try{bf.destroy()}catch{}go(n)},250)});
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();try{go()}catch(x){bk.hidden=true;cvp.style.display=''}}},{rootMargin:'400px'}).observe(document.getElementById('cv'))})();

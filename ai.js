@@ -1,7 +1,7 @@
 // văn phòng ảo 3D, game, mưa
 {const sec=document.getElementById('ai');
 // ---- game
-pl.onclick=()=>{const f=document.createElement('iframe');f.src='game.html';f.title='Space Bug Hunter 3500';f.allow='fullscreen; autoplay';gd.prepend(f);gd.showModal();f.onload=()=>f.focus()};gd.querySelector('button').onclick=()=>gd.close();gd.onclose=()=>{const f=gd.querySelector('iframe');f&&f.remove()};
+const choi=(u,t)=>{const f=document.createElement('iframe');f.src=u;f.title=t;f.allow='fullscreen; autoplay';gd.setAttribute('aria-label',t);gd.prepend(f);gd.showModal();f.onload=()=>f.focus()};addEventListener('message',e=>{if(e.data&&'boTrongGame' in e.data)gd.querySelector('button').hidden=!!e.data.boTrongGame});gd.addEventListener('close',()=>gd.querySelector('button').hidden=false);pl.onclick=()=>choi('game.html','Space Bug Hunter 3500');gd.querySelector('button').onclick=()=>gd.close();gd.onclose=()=>{const f=gd.querySelector('iframe');f&&f.remove()};
 // ---- văn phòng
 let go=false,vis=false,draw=null;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!go&&window.THREE){go=true;try{office()}catch(x){console.warn(x)}}},{rootMargin:'200px'}).observe(sec);
 function office(){const cv=sec.querySelector('canvas'),re=new THREE.WebGLRenderer({canvas:cv,antialias:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.5,120);sc.background=new THREE.Color(0x0a1d33);sc.fog=new THREE.Fog(0x0a1d33,30,52);re.shadowMap.enabled=true;re.shadowMap.type=THREE.PCFSoftShadowMap;
