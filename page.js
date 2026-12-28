@@ -1,14 +1,15 @@
 const $=s=>document.querySelector(s);
 const cap=k=>k.startsWith('cv')&&!P[k]?'Trang '+k.slice(2)+' trên 15':P[k][0]+'. '+P[k][2]+(P[k][1]?', '+P[k][1]:'');
 // mục đã bỏ khỏi trang: áp dụng ngay từ bộ nhớ đệm, sau đó cập nhật theo dữ liệu chung
+const ORD=Object.assign({},window.THUTU),DAY={};try{const o=JSON.parse(localStorage.getItem('ord'));if(o&&!window.THUTU)Object.assign(ORD,o)}catch{}function xep(g,A,f){const o=ORD[g];if(o){const m=new Map(o.map((k,i)=>[k,i]));let p=-1;A=A.map(a=>{const k=f(a);p=m.has(k)?m.get(k):p+.001;return[p,a]}).sort((a,b)=>a[0]-b[0]).map(a=>a[1])}DAY[g]=A.map(f);return A}
 const HID=new Set();try{JSON.parse(localStorage.getItem('hid')||'[]').forEach(k=>HID.add(k))}catch{}
 const R7=R.map(r=>r[7]),liveR=()=>R.forEach((r,i)=>{const a=R7[i].filter(k=>!HID.has(k));r[7]=a.length?a:R7[i]});liveR();
 // thư viện
 const CAT={'':'Tất cả',b:'Bất động sản',s:'Sự kiện',n:'Nhận diện',p:'Bao bì'},GX=new Set(['pearl','pearl2','sky2','halong','vista','tokyu']),KS=Object.keys(P).filter(k=>!GX.has(k));let cur=KS,cat='',shown=28,edit=false;
 const chips=Object.keys(CAT).map(c=>{const b=document.createElement('button');b.className='chip';b.onclick=()=>{cat=c;shown=28;show()};fl.append(b);return[c,b]});
 const IO=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){IO.unobserve(e.target);if(!RM)e.target.animate([{opacity:.0,transform:'translateY(46px)'},{opacity:1,transform:'none'}],{duration:800,delay:i%4*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}}),{rootMargin:'0px 0px -4%'});
-const card={};function mk(k){if(card[k])return card[k];const p=P[k],d=document.createElement('div'),b=document.createElement('button');d.className='it';b.innerHTML=`<span class="f"><img loading="lazy" width="${p[4]}" height="${p[5]}" alt="" src="img/${k}-s.webp"></span><b>${p[0]}</b><small>${p[2]}</small>`;b.onclick=()=>box(k,cur);const x=document.createElement('button');x.className='rx';x.textContent='Xóa';x.setAttribute('aria-label','Xóa '+p[0]);x.onclick=()=>drop(k);d.append(b,x);IO.observe(d);return card[k]=d}
-let nc=0;function show(){const L=KS.filter(k=>!HID.has(k));chips.forEach(([c,b])=>{b.textContent=CAT[c]+' '+(c?L.filter(k=>P[k][3]==c).length:L.length);b.setAttribute('aria-pressed',c==cat)});cur=L.filter(k=>!cat||P[k][3]==cat);
+const card={};function mk(k){if(card[k])return card[k];const p=P[k],d=document.createElement('div'),b=document.createElement('button');d.className='it';d.dataset.k=k;b.innerHTML=`<span class="f"><img loading="lazy" width="${p[4]}" height="${p[5]}" alt="" src="img/${k}-s.webp"></span><b>${p[0]}</b><small>${p[2]}</small>`;b.onclick=()=>box(k,cur);const x=document.createElement('button');x.className='rx';x.textContent='Xóa';x.setAttribute('aria-label','Xóa '+p[0]);x.onclick=()=>drop(k);d.append(b,x);IO.observe(d);return card[k]=d}
+let nc=0;function show(){const L=xep('tp',KS,k=>k).filter(k=>!HID.has(k));chips.forEach(([c,b])=>{b.textContent=CAT[c]+' '+(c?L.filter(k=>P[k][3]==c).length:L.length);b.setAttribute('aria-pressed',c==cat)});cur=L.filter(k=>!cat||P[k][3]==cat);
 const W=gal.clientWidth;nc=W<700?2:W<1000?3:4;const col=Array.from({length:nc},()=>{const e=document.createElement('div');e.className='co';return[e,0]});cur.slice(0,shown).forEach(k=>{const m=col.reduce((a,b)=>b[1]<a[1]-.02?b:a);m[0].append(mk(k));m[1]+=P[k][5]/P[k][4]+.22});gal.replaceChildren(...col.map(c=>c[0]));mr.hidden=shown>=cur.length;mr.textContent='Xem thêm '+Math.min(28,cur.length-shown)+' trong '+(cur.length-shown)+' tác phẩm'}
 mr.onclick=()=>{shown+=28;show()};addEventListener('resize',()=>{const W=gal.clientWidth;if(nc!=(W<700?2:W<1000?3:4))show()});
 // xem ảnh lớn
@@ -37,5 +38,6 @@ ab.onclick=()=>{edit=!edit;document.documentElement.classList.toggle('edit',edit
 hb.onclick=()=>hd.showModal();hd.onclick=e=>{if(e.target==hd)hd.close()};hx.onclick=()=>hd.close();
 (async()=>{if(!window.claude||!claude.use)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db)return;DB=db;
 db.collection('hidden').onSnapshot(s=>{const n=new Set(s.docs.map(d=>d.id));if(n.size==HID.size&&[...n].every(k=>HID.has(k))){hb.textContent='Đã xóa '+HID.size;return}HID.clear();n.forEach(k=>HID.add(k));apply()},()=>{});
+db.collection('order').onSnapshot(s=>window.nhanXep&&nhanXep(s),()=>{});
 if(user&&((await user.canEdit())||(await user.isOwner())))adm.hidden=false})().catch(()=>{});
 show();apply();
