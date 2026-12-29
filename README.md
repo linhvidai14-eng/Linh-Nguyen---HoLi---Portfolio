@@ -1,6 +1,6 @@
 # Linh Nguyen - HoLi - Portfolio
 
-Trang portfolio của Nguyễn Hoàng Linh (Holi), Trưởng bộ phận thiết kế.
+Trang portfolio của Nguyễn Hoàng Linh (Holi), Trưởng nhóm thiết kế.
 
 Xem trực tiếp: https://holi1512.vercel.app
 
